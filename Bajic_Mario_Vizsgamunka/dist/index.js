@@ -1,0 +1,32 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const Event_1 = require("./models/Event");
+const Participant_1 = require("./models/Participant");
+const EventService_1 = require("./services/EventService");
+const ParticipantService_1 = require("./services/ParticipantService");
+async function main() {
+    const eventService = new EventService_1.EventService();
+    const participantService = new ParticipantService_1.ParticipantService();
+    const festival = new Event_1.Event("e1", "Nyári Zenei Fesztivál", "Budapest Park", "2026-07-15", Event_1.EventType.Festival);
+    const concert = new Event_1.Event("e2", "Rock Koncert", "Akvárium Klub", "2026-08-10", Event_1.EventType.Concert);
+    await eventService.createEvent(festival);
+    await eventService.createEvent(concert);
+    const participant1 = new Participant_1.Participant("p1", "Kiss Péter", "peter@email.com");
+    const participant2 = new Participant_1.Participant("p2", "Nagy Anna", "anna@email.com");
+    participantService.createParticipant(participant1);
+    participantService.createParticipant(participant2);
+    eventService.addParticipantToEvent("e1", participant1);
+    eventService.addParticipantToEvent("e1", participant2);
+    console.log("Összes rendezvény:");
+    console.log(eventService.getAllEvents());
+    console.log("Fesztivál típusú rendezvények:");
+    console.log(eventService.getEventsByType(Event_1.EventType.Festival));
+    console.log("Rendezvény résztvevői:");
+    console.log(festival.getParticipants());
+    eventService.updateEvent("e2", "Módosított Rock Koncert", "Papp László Aréna", "2026-08-20", Event_1.EventType.Concert);
+    eventService.removeParticipantFromEvent("e1", "p2");
+    eventService.deleteEvent("e2");
+    console.log("Végső rendezvénylista:");
+    console.log(eventService.getAllEvents());
+}
+main();

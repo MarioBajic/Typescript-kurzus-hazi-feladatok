@@ -1,0 +1,16 @@
+{
+  "name": "event-manager",
+  "version": "1.0.0",
+  "description": "Rendezvény kezelő rendszer TypeScriptben",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "typescript": "^5.0.0"
+  }
+}
